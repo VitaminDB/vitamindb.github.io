@@ -22,7 +22,7 @@ SITE = {
         "x": "https://x.com/alexeyev_vitaly",
         "email": "hello@alexeyev.dev",   # Cloudflare Email Routing → Gmail (live since 25.11.2026)
         "paypal": "https://paypal.me/vitamindbnfkz",
-        "stripe_support": "",   # Stripe Payment Link URL for donations; hidden while empty
+        "stripe_support": "https://buy.stripe.com/fZu6oJaecban4FKcvT33W00",
         "youtube": "https://www.youtube.com/@alexeyev_dev",   # channel URL; hidden while empty
         "discord": "",   # invite URL; hidden while empty
     },

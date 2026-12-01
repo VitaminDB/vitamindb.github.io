@@ -376,6 +376,7 @@ def footer_html(site, lang):
     return (f'    <div><p>© {year} {esc(c.SITE["name"][lang])} · Alexeyev Software, LLC · <a href="{esc(c.SITE["contacts"]["github"])}" rel="me">GitHub</a>'
             f' · <a href="{esc(c.SITE["contacts"]["linkedin"])}" rel="me">LinkedIn</a>'
             + (f' · <a href="{esc(c.SITE["contacts"]["youtube"])}" rel="me">YouTube</a>' if c.SITE["contacts"].get("youtube") else "")
+            + (f' · <a href="{esc(c.SITE["contacts"]["stripe_support"])}">Stripe</a>' if c.SITE["contacts"].get("stripe_support") else "")
             + f' · <a href="{esc(c.SITE["contacts"]["paypal"])}">PayPal</a></p>'
             f'<p class="foot-meta"><a href="{srv}">{esc(ui["footer_services"])}</a>'
             f' · <a href="{leg}#terms">{esc(ui["footer_terms"])}</a>'
@@ -396,6 +397,7 @@ def contact_rows(site, lang):
         (ui["email"], "mailto:" + ct["email"], ct["email"], None),
         ("YouTube", ct.get("youtube"), (ct.get("youtube") or "").split("//")[-1], "me"),
         ("Discord", ct.get("discord"), (ct.get("discord") or "").split("//")[-1], None),
+        ("Stripe", ct.get("stripe_support"), "Support by card / Apple Pay" if lang == "en" else "Поддержать картой / Apple Pay", None),
         ("PayPal", ct["paypal"], "paypal.me/vitamindbnfkz", None),
     ]
     out = []
