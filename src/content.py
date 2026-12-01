@@ -1375,8 +1375,8 @@ LEGAL = {
         "ru": "Условия оказания услуг, политика конфиденциальности и политика возврата для коммерческих лицензий, услуг разработки и поддержки на alexeyev.dev.",
     },
     "updated": {
-        "en": "Last updated: November 25, 2026",
-        "ru": "Последнее обновление: 25 ноября 2026 года",
+        "en": "Last updated: December 1, 2026",
+        "ru": "Последнее обновление: 1 декабря 2026 года",
     },
     "sections": [
         {
@@ -1384,13 +1384,13 @@ LEGAL = {
             "title": {"en": "Terms of Service", "ru": "Условия оказания услуг (Terms of Service)"},
             "paragraphs": {
                 "en": [
-                    "These terms govern the purchase of commercial software licenses, technical consulting, freelance systems engineering, and voluntary sponsorships offered on alexeyev.dev by Vitaliy Alexeyev (Kostanay, Kazakhstan; commercial billing may also be issued through an affiliated U.S. billing entity shown on your invoice).",
+                    "These terms govern the purchase of commercial software licenses, technical consulting, freelance systems engineering, and voluntary sponsorships offered on alexeyev.dev by Alexeyev Software, LLC (Delaware, USA), founded and operated by Vitaliy Alexeyev.",
                     "Commercial licenses grant the non-exclusive right to use, modify and distribute the covered software (synaptix, syngui, synshell, synthos) in proprietary products according to the seat count and term stated on the invoice, without GPL-3.0 copyleft obligations.",
                     "Engineering and consulting services are performed on the scope, rate and schedule agreed in writing before work begins. Deliverables are provided digitally via email, Git repositories or release archives.",
                     "Software and engineering deliverables are provided on an \"as is\" basis unless a separate written SLA specifies otherwise. Total liability for any claim is limited to the fees actually paid for the specific license or milestone in the preceding 12 months.",
                 ],
                 "ru": [
-                    "Настоящие условия регулируют приобретение коммерческих лицензий на ПО, технических консультаций, услуг системной разработки и добровольной поддержки на сайте alexeyev.dev у Виталия Алексеева (Костанай, Казахстан; коммерческие счета могут также выставляться через аффилированное юрлицо США, указанное в инвойсе).",
+                    "Настоящие условия регулируют приобретение коммерческих лицензий на ПО, технических консультаций, услуг системной разработки и добровольной поддержки на сайте alexeyev.dev у компании Alexeyev Software, LLC (Delaware, США), основанной и управляемой Виталием Алексеевым.",
                     "Коммерческая лицензия предоставляет неисключительное право использовать, модифицировать и распространять указанное ПО (synaptix, syngui, synshell, synthos) в закрытых продуктах в рамках числа рабочих мест и срока из инвойса — без обязательств GPL-3.0.",
                     "Услуги разработки и консультации оказываются по объёму, ставке и срокам, согласованным письменно до начала работ. Результаты передаются в цифровом виде по почте, через Git-репозитории или архивы релизов.",
                     "ПО и результаты работ предоставляются «как есть», если отдельным письменным SLA не предусмотрено иное. Совокупная ответственность по любым требованиям ограничена суммой, фактически уплаченной за конкретную лицензию или этап за последние 12 месяцев.",

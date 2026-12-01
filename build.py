@@ -373,7 +373,7 @@ def footer_html(site, lang):
     year = site.lastmod[:4]
     srv = site.path(lang, "services")
     leg = site.path(lang, "legal")
-    return (f'    <div><p>© {year} {esc(c.SITE["name"][lang])} · <a href="{esc(c.SITE["contacts"]["github"])}" rel="me">GitHub</a>'
+    return (f'    <div><p>© {year} {esc(c.SITE["name"][lang])} · Alexeyev Software, LLC · <a href="{esc(c.SITE["contacts"]["github"])}" rel="me">GitHub</a>'
             f' · <a href="{esc(c.SITE["contacts"]["linkedin"])}" rel="me">LinkedIn</a>'
             + (f' · <a href="{esc(c.SITE["contacts"]["youtube"])}" rel="me">YouTube</a>' if c.SITE["contacts"].get("youtube") else "")
             + f' · <a href="{esc(c.SITE["contacts"]["paypal"])}">PayPal</a></p>'
@@ -1439,7 +1439,8 @@ def build_legal(site, imgs):
                 f'</div></section>'
             )
         contact_h = "Billing & support contact" if lang == "en" else "Контакты по оплате и возвратам"
-        contact_p = (f'Email: <a href="mailto:{esc(ct["email"])}">{esc(ct["email"])}</a> · '
+        contact_p = (f'Alexeyev Software, LLC (Delaware, USA) · '
+                     f'Email: <a href="mailto:{esc(ct["email"])}">{esc(ct["email"])}</a> · '
                      f'<a href="{srv_url}">{esc(ui["footer_services"])}</a>')
         parts.append(
             f'<section class="section" id="billing-contact" aria-labelledby="billing-contact-h"><div class="wrap">'
