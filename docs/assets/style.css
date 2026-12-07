@@ -90,16 +90,17 @@ p { margin: 0 0 1em; }
 .top-nav { display: flex; align-items: center; gap: clamp(10px, 2.4vw, 28px); font-size: 15px; }
 .top-nav a { text-decoration: none; color: var(--ink2); }
 .top-nav a:hover { color: var(--accent); }
+.top-nav .nav-donate { color: var(--accent); font-weight: 500; }
 .top-nav .lang {
   font: 600 12px/1 var(--mono); letter-spacing: .08em; color: var(--ink);
   border: 1px solid var(--line); padding: 7px 9px; border-radius: 4px;
 }
 @media (max-width: 720px) {
   .brand-name { display: none; }
-  .top-nav { font-size: 14px; gap: 14px; }
+  .top-nav { font-size: 14px; gap: 12px; }
 }
-@media (max-width: 400px) {
-  .top-nav a:not(.lang):nth-child(3) { display: none; }
+@media (max-width: 440px) {
+  .top-nav a:not(.lang):not(.nav-donate):nth-child(3) { display: none; }
 }
 
 /* ---------- shared bits ---------- */

@@ -356,6 +356,8 @@ def render(site, *, lang, rel, title, description, main, canonical=None, alterna
         nav_blog=esc(site.blog.UI[lang]["nav"]),
         blog_url=site.path(lang, "blog"),
         nav_contact=esc(ui["nav_contact"]),
+        nav_donate=esc(ui["nav_donate"]),
+        donate_url=site.path(lang, "donate"),
         lang_url=esc(lang_url or site.path(other)),
         lang_other_code=other,
         lang_other=esc(ui["lang_other"]),
@@ -372,13 +374,15 @@ def footer_html(site, lang):
     links = "".join(f'<a href="{site.path(lang, p["slug"])}">{esc(p["name"])}</a>' for p in c.PROJECTS)
     year = site.lastmod[:4]
     srv = site.path(lang, "services")
+    don = site.path(lang, "donate")
     leg = site.path(lang, "legal")
     return (f'    <div><p>© {year} {esc(c.SITE["name"][lang])} · Alexeyev Software, LLC · <a href="{esc(c.SITE["contacts"]["github"])}" rel="me">GitHub</a>'
             f' · <a href="{esc(c.SITE["contacts"]["linkedin"])}" rel="me">LinkedIn</a>'
             + (f' · <a href="{esc(c.SITE["contacts"]["youtube"])}" rel="me">YouTube</a>' if c.SITE["contacts"].get("youtube") else "")
             + (f' · <a href="{esc(c.SITE["contacts"]["stripe_support"])}">Stripe</a>' if c.SITE["contacts"].get("stripe_support") else "")
             + f' · <a href="{esc(c.SITE["contacts"]["paypal"])}">PayPal</a></p>'
-            f'<p class="foot-meta"><a href="{srv}">{esc(ui["footer_services"])}</a>'
+            f'<p class="foot-meta"><a href="{don}">{esc(ui["footer_donate"])}</a>'
+            f' · <a href="{srv}">{esc(ui["footer_services"])}</a>'
             f' · <a href="{leg}#terms">{esc(ui["footer_terms"])}</a>'
             f' · <a href="{leg}#privacy">{esc(ui["footer_privacy"])}</a>'
             f' · <a href="{leg}#refunds">{esc(ui["footer_refunds"])}</a></p>'
@@ -901,6 +905,8 @@ def build_search_index(site):
         page_kind = "page" if lang == "en" else "страница"
         items.append({"t": c.SERVICES["h1"][lang], "d": c.SERVICES["description"][lang],
                       "u": site.path(lang, "services"), "k": page_kind, "g": "services pricing license freelance support"})
+        items.append({"t": c.DONATE["h1"][lang], "d": c.DONATE["description"][lang],
+                      "u": site.path(lang, "donate"), "k": page_kind, "g": "donate support stripe paypal"})
         items.append({"t": c.LEGAL["h1"][lang], "d": c.LEGAL["description"][lang],
                       "u": site.path(lang, "legal"), "k": page_kind, "g": "terms privacy refund policy legal"})
         site.write(("ru/" if lang == "ru" else "") + "search.json", json.dumps(items, ensure_ascii=False))
@@ -1471,9 +1477,83 @@ def build_legal(site, imgs):
                lang_url=site.path("ru" if lang == "en" else "en", "legal"), og_title=leg["title"][lang])
 
 
+def build_donate(site, imgs):
+    """Donation & open-source support page (EN + RU)."""
+    c = site.c
+    S, don = c.SITE, c.DONATE
+    ct = S["contacts"]
+    sup = c.SERVICES["support"]
+    person = person_ld(site)
+    for lang in LANGS:
+        ui = c.UI[lang]
+        home = site.path(lang)
+        srv_url = site.path(lang, "services")
+        legal_url = site.path(lang, "legal")
+        ways = don["ways"]
+        why = don["why"]
+        cards = []
+        for card in ways["cards"]:
+            href = ct.get(card["key"])
+            if not href:
+                continue
+            bullets = "".join(f"<li>{esc(x)}</li>" for x in card["items"][lang])
+            cards.append(
+                f'<li class="price-card">'
+                f'<h3>{esc(card["name"][lang])}</h3>'
+                f'<div class="price-val">{esc(card["badge"][lang])}</div>'
+                f'<p class="price-sum">{esc(card["summary"][lang])}</p>'
+                f'<ul class="price-list">{bullets}</ul>'
+                f'<a class="btn" href="{esc(href)}">{esc(card["cta"][lang])}</a>'
+                f'</li>'
+            )
+        tiers_html = "".join(f'<li><b>{esc(a["val"])}</b><span>{esc(a["label"][lang])}</span></li>' for a in sup["amounts"])
+        why_html = "".join(f"<li>{esc(x)}</li>" for x in why["items"][lang])
+        parts = [
+            f'<nav class="crumbs wrap" aria-label="{esc(ui["breadcrumb"])}"><ol>'
+            f'<li><a href="{home}">{esc(S["name"][lang])}</a></li>'
+            f'<li aria-current="page">{esc(don["h1"][lang])}</li></ol></nav>',
+            f'<section class="p-hero" aria-labelledby="don-h"><div class="wrap">'
+            f'<p class="eyebrow rise">@{esc(S["handle"])} · {esc(S["location"][lang])}</p>'
+            f'<h1 id="don-h" class="rise d1">{esc(don["h1"][lang])}</h1>'
+            f'<p class="p-lead rise d2">{esc(don["lead"][lang])}</p>'
+            f'</div></section>',
+            f'<section class="section" id="{esc(ways["id"])}" aria-labelledby="{esc(ways["id"])}-h"><div class="wrap">'
+            f'<div class="sec-head"><span class="sec-num">01</span><h2 id="{esc(ways["id"])}-h">{esc(ways["title"][lang])}</h2>'
+            f'<p>{esc(ways["intro"][lang])}</p></div>'
+            f'<ul class="support-tiers">{tiers_html}</ul>'
+            f'<ul class="pricing-grid">{"".join(cards)}</ul>'
+            f'</div></section>',
+            f'<section class="section" id="{esc(why["id"])}" aria-labelledby="{esc(why["id"])}-h"><div class="wrap">'
+            f'<div class="sec-head"><span class="sec-num">02</span><h2 id="{esc(why["id"])}-h">{esc(why["title"][lang])}</h2></div>'
+            f'<ul class="limits">{why_html}</ul>'
+            f'<div class="actions" style="margin-top:24px">'
+            f'<a class="btn ghost" href="{srv_url}">{esc(why["services_link"][lang])} →</a>'
+            f'<a class="btn ghost" href="{legal_url}#refunds">{esc(why["legal_link"][lang])} →</a>'
+            f'</div></div></section>',
+        ]
+        url_en, url_ru = site.abs(site.path("en", "donate")), site.abs(site.path("ru", "donate"))
+        canonical = url_en if lang == "en" else url_ru
+        og_rel = f"og/donate-{lang}.jpg"
+        make_og(site, og_rel, don["h1"][lang], don["lead"][lang], "@VitaminDB · donate",
+                [imgs.get(c.PROJECTS[i]["hero"]["src"]) for i in (0, 1, 2)])
+        ld = [{"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "@id": canonical + "#page", "url": canonical,
+             "name": don["title"][lang], "description": don["description"][lang], "inLanguage": lang,
+             "author": {"@id": person["@id"]}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": S["name"][lang], "item": site.abs(home)},
+                {"@type": "ListItem", "position": 2, "name": don["h1"][lang], "item": canonical}]},
+        ]}]
+        render(site, lang=lang, rel=("ru/" if lang == "ru" else "") + "donate/index.html",
+               title=don["title"][lang], description=don["description"][lang], main="\n".join(parts),
+               canonical=canonical, alternates=[("en", url_en), ("ru", url_ru), ("x-default", url_en)],
+               og_image=site.abs(site.asset(og_rel)), ld=ld, body_class="donate",
+               lang_url=site.path("ru" if lang == "en" else "en", "donate"), og_title=don["title"][lang])
+
+
 def build_sitemap(site):
     c = site.c
-    pages = ([None, "services", "legal"] + [p["slug"] for p in c.PROJECTS]
+    pages = ([None, "services", "donate", "legal"] + [p["slug"] for p in c.PROJECTS]
              + list(getattr(site, "app_slugs", [])) + ["blog"] + [f"blog/{p['slug']}" for p in site.blog.POSTS])
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -1676,6 +1756,7 @@ def main():
             build_project(site, imgs, lang, i)
     build_blog(site, imgs)
     build_services(site, imgs)
+    build_donate(site, imgs)
     build_legal(site, imgs)
     build_search_index(site)
     build_404(site)

@@ -101,7 +101,9 @@ UI = {
         "nav_services": "Services",
         "nav_vibe": "How it is tested",
         "nav_contact": "Contact",
+        "nav_donate": "Donate",
         "footer_services": "Services & Pricing",
+        "footer_donate": "Donate",
         "footer_terms": "Terms",
         "footer_privacy": "Privacy",
         "footer_refunds": "Refunds",
@@ -159,7 +161,9 @@ UI = {
         "nav_services": "Услуги",
         "nav_vibe": "Как проверено",
         "nav_contact": "Контакты",
+        "nav_donate": "Поддержать",
         "footer_services": "Услуги и цены",
+        "footer_donate": "Поддержать",
         "footer_terms": "Условия",
         "footer_privacy": "Конфиденциальность",
         "footer_refunds": "Возвраты",
@@ -1434,4 +1438,107 @@ LEGAL = {
             },
         },
     ],
+}
+
+DONATE = {
+    "title": {
+        "en": "Donate — Vitaliy Alexeyev",
+        "ru": "Поддержать разработку — alexeyev.dev",
+    },
+    "description": {
+        "en": "Support open-source Rust, CUDA and Linux projects (synport, synshell, synaptix, syngui, synthos) via Stripe card/Apple Pay or PayPal.",
+        "ru": "Поддержать разработку открытых проектов на Rust, CUDA и для Linux (synport, synshell, synaptix, syngui, synthos) картой через Stripe или PayPal.",
+    },
+    "h1": {
+        "en": "Support the work",
+        "ru": "Поддержать разработку",
+    },
+    "lead": {
+        "en": "All public tools and GPL-3.0 builds — synport, synshell, synaptix, syngui, synthos, linux-legion and ardor-mouse — are free to use. Voluntary donations help fund test hardware, phones for porting, and maintenance time.",
+        "ru": "Все публичные утилиты и GPL-сборки — synport, synshell, synaptix, syngui, synthos, linux-legion и ardor-mouse — остаются бесплатными. Добровольная поддержка помогает покупать тестовое железо, телефоны для портов и уделять больше времени проектам.",
+    },
+    "ways": {
+        "id": "ways",
+        "title": {
+            "en": "Ways to donate",
+            "ru": "Способы поддержки",
+        },
+        "intro": {
+            "en": "Choose whichever method is more convenient — any amount helps.",
+            "ru": "Выберите удобный способ — любая сумма помогает.",
+        },
+        "cards": [
+            {
+                "key": "stripe_support",
+                "name": {"en": "Card / Apple Pay", "ru": "Карта / Apple Pay"},
+                "badge": {"en": "Stripe", "ru": "Stripe"},
+                "summary": {
+                    "en": "Pay by Visa, Mastercard, Apple Pay or Google Pay — no account required.",
+                    "ru": "Оплата картой Visa, Mastercard, Apple Pay или Google Pay — без регистрации.",
+                },
+                "items": {
+                    "en": [
+                        "Choose any amount on Stripe Checkout",
+                        "Instant payment, receipt from Alexeyev Software, LLC",
+                        "Works worldwide with bank cards and wallets",
+                    ],
+                    "ru": [
+                        "Любая сумма на странице Stripe Checkout",
+                        "Мгновенная оплата, квитанция от Alexeyev Software, LLC",
+                        "Работает по всему миру с банковскими картами и кошельками",
+                    ],
+                },
+                "cta": {"en": "Donate by card (Stripe)", "ru": "Поддержать картой (Stripe)"},
+            },
+            {
+                "key": "paypal",
+                "name": {"en": "PayPal", "ru": "PayPal"},
+                "badge": {"en": "paypal.me", "ru": "paypal.me"},
+                "summary": {
+                    "en": "Direct transfer via PayPal.me in any currency and amount.",
+                    "ru": "Прямой перевод через PayPal.me в любой валюте и сумме.",
+                },
+                "items": {
+                    "en": [
+                        "Send directly to paypal.me/vitamindbnfkz",
+                        "Convenient if you already use a PayPal account",
+                        "One-time voluntary tip, no recurring charges",
+                    ],
+                    "ru": [
+                        "Прямой перевод на paypal.me/vitamindbnfkz",
+                        "Удобно, если у вас уже есть аккаунт PayPal",
+                        "Разовый добровольный перевод без подписок",
+                    ],
+                },
+                "cta": {"en": "Donate via PayPal", "ru": "Поддержать через PayPal"},
+            },
+        ],
+    },
+    "why": {
+        "id": "where-it-goes",
+        "title": {
+            "en": "Where donations go",
+            "ru": "На что идут средства",
+        },
+        "items": {
+            "en": [
+                "Phones, tablets and hardware for porting synport and testing Linux drivers, cameras, modems and GPUs.",
+                "Development time on synaptix, syngui, synshell, synthos, linux-legion and ardor-mouse.",
+                "Domains, servers and release infrastructure.",
+            ],
+            "ru": [
+                "Телефоны, планшеты и железо для портов synport и проверки драйверов Linux, камер, модемов и GPU.",
+                "Время разработки synaptix, syngui, synshell, synthos, linux-legion и ardor-mouse.",
+                "Домены, серверы и инфраструктура релизов.",
+            ],
+        },
+        "services_link": {
+            "en": "Commercial licenses & sponsored features",
+            "ru": "Коммерческие лицензии и спонсирование фич",
+        },
+        "legal_link": {
+            "en": "Terms & Refund Policy",
+            "ru": "Условия и политика возврата",
+        },
+    },
 }
