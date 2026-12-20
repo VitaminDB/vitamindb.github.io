@@ -68,9 +68,9 @@
 <ul>
 <li><strong>Касания</strong> — касания Wayland и X11 доходят до программ Windows, в том числе через DirectInput.</li>
 <li><strong>Мост Steam API из Proton</strong> — <code>lsteamclient</code> и <code>steam.exe</code> с закреплённого коммита Proton: игры, которые зовут <code>steam_api</code>, запускаются под этим Wine с клиентом Steam для Linux.</li>
-<li><strong>Средство совместимости Steam «syn-wine»</strong> — <code>/usr/share/steam/compatibilitytools.d/syn-wine</code>: Windows-игры из библиотеки Steam идут на этом Wine без Proton. У каждой игры свой префикс рядом с её данными Steam, DXVK ставится при первом запуске, а в композиторе synshell игре можно задать своё разрешение экрана (<code>[[x11_app]]</code>, «Параметры → Сеанс → X11-программы»).</li>
+<li><strong>Средство совместимости Steam «syn-wine»</strong> — <code>/usr/share/steam/compatibilitytools.d/syn-wine</code>: Windows-игры из библиотеки Steam идут на этом Wine без Proton. У каждой игры свой префикс рядом с её данными Steam, DXVK и vkd3d-proton ставятся при первом запуске (в старые префиксы — доставляются), а в композиторе synshell игре можно задать своё разрешение экрана (<code>[[x11_app]]</code>, «Параметры → Сеанс → X11-программы»).</li>
 <li><strong>Недостающие компоненты</strong> — если программе не хватает DLL (MFC, рантаймы Visual Basic, OpenAL…) или кодека GStreamer, Wine зовёт <a href="/ru/synshell/syn-wine-helper/">syn-wine-helper</a>: окно предлагает поставить их один раз для всех префиксов и запускает программу заново.</li>
-<li><strong>DXVK</strong> — Direct3D 8–11 через Vulkan; <code>setup-dxvk install|uninstall</code> ставит его в префикс (x64 + x32 на x86_64, ARM64EC + x32 на aarch64).</li>
+<li><strong>DXVK и vkd3d-proton</strong> — Direct3D 8–11 (DXVK) и Direct3D 12 (vkd3d-proton 3.2, только x86_64) через Vulkan; <code>setup-dxvk install|uninstall</code> ставит оба в префикс (x64 + x32 на x86_64, DXVK ARM64EC + x32 на aarch64). Встроенного d3d12 Wine играм на D3D12 (UE4/UE5) не хватает.</li>
 <li><strong>Wine Mono 11.3.0 и Wine Gecko 2.47.4 в пакете</strong> — распакованы в <code>/usr/share/wine/{mono,gecko}</code>, общие для всех префиксов, так что новый префикс не просит их скачать. Mono — x86 на x86_64 и arm64 на aarch64; Gecko — x86 и x86_64 на обеих (им пользуются x86-программы через WoW64/FEX и x86_64-программы через ARM64EC).</li>
 <li><strong>Исправления</strong> — EmulateModeset под Xwayland (игра рисует в своём режиме, Wine растягивает картинку на экран), правки swapchain, DPI, Media Foundation и рамок окон; <code>.exe</code> запускаются через binfmt, псевдонимы шрифтов Win32 для fontconfig.</li>
 <li><strong>DLSS 5</strong> — Wine сам выставляет своим программам <code>VKLayer_DLSS5=1</code>, когда в <a href="/ru/synshell/syn-dlss/">syn-dlss</a> включён переключатель «Игры syn-wine» (пакет <code>syn-wine-dlss5</code>).</li>
@@ -92,16 +92,16 @@ makepkg -si                      # компьютер (x86_64)
 <p>Необязательно: <code>synshell</code> (syn-wine-helper — недостающие DLL), <code>ntsync-autoload</code> (NTSync), <code>samba</code> (NTLM).</p>
 <h2>Использование</h2>
 <pre><code class="language-sh">wine setup.exe                   # как обычный Wine
-setup-dxvk install               # DXVK в $WINEPREFIX (по умолчанию ~/.wine)
+setup-dxvk install               # DXVK + vkd3d-proton в $WINEPREFIX (по умолчанию ~/.wine)
 setup-dxvk uninstall
 </code></pre>
 <p>В Steam: «Свойства игры → Совместимость → Принудительно использовать средство совместимости Steam Play» → «Wine synshell (системный)». Журнал средства — <code>syn-wine.log</code> в каталоге compatdata игры. Сам Steam — пакет <a href="/ru/synshell/syn-steam/">syn-steam</a>.</p>
 <h2>DLSS 5 (<code>dlss5/</code>)</h2>
-<p>Форк <a href="https://github.com/bmitch87/DLSS5VKLayer">DLSS5VKLayer</a> (от коммита <code>ab722b0</code>): DLSS 5 Neural Rendering для Linux-игр и игр под Wine/Proton на NVIDIA. Vulkan-слой <code>VK_LAYER_NV_dlssnr</code> (64 и 32 бит) отдаёт кадры помощнику <code>dlssnr_helper.exe</code>, который под syn-wine грузит NGX и модель. Отдельный пакет <code>syn-wine-dlss5</code> (<code>cd dlss5/packaging &amp;&amp; makepkg -si</code>) с окном <a href="/ru/synshell/syn-dlss/">syn-dlss</a>.</p>
+<p>Форк <a href="https://github.com/bmitch87/DLSS5VKLayer">DLSS5VKLayer</a> (от коммита <code>ab722b0</code>, слит с форком <a href="https://github.com/van-thieu/DLSS5VKLayer">van-thieu</a> на 2026-11-30: дробные параметры модели через найденные слоты параметров NGX, сила — доля правки в кадре, резкость — в слое, проходы накапливаются, модель 310.9 с выбором сети, профили игр в <code>game_profiles/</code>): DLSS 5 Neural Rendering для Linux-игр и игр под Wine/Proton на NVIDIA. Vulkan-слой <code>VK_LAYER_NV_dlssnr</code> (64 и 32 бит) отдаёт кадры помощнику <code>dlssnr_helper.exe</code>, который под syn-wine грузит NGX и модель. DLSS Super Resolution: в видео — в помощнике (<code>nvngx_dlss.dll</code>), в играх — в самом слое через NGX SDK для Linux (<code>third_party/ngx-sdk</code>, модель <code>libnvidia-ngx-dlss.so.*</code>), когда игра выбрала разрешение меньше окна. Отдельный пакет <code>syn-wine-dlss5</code> (<code>cd dlss5/packaging &amp;&amp; makepkg -si</code>) с окном <a href="/ru/synshell/syn-dlss/">syn-dlss</a>.</p>
 <h2>Часть synshell</h2>
 <p>syn-wine входит в <a href="/ru/synshell/">synshell</a>: окружение рабочего стола для Wayland на Rust для компьютеров и телефонов, на UI-фреймворке <a href="https://github.com/VitaminDB/syngui">syngui</a>.</p>
 <h2>Лицензия</h2>
-<p>Wine — LGPL-2.1-or-later; DXVK — Zlib.</p></div></div></article>
+<p>Wine — LGPL-2.1-or-later; DXVK — Zlib; vkd3d-proton — LGPL-2.1-or-later.</p></div></div></article>
 <nav class="section" aria-labelledby="apps-h"><div class="wrap">
   <div class="pn-row"><a class="pn prev" href="/ru/synshell/syn-wine-helper/"><span>←</span> Компоненты Wine</a><a class="pn next" href="/ru/synshell/syn-steam/">Steam на компьютере и телефоне <span>→</span></a></div>
   <p><a href="/ru/synshell/#apps">← synshell: все приложения</a></p>

@@ -309,7 +309,7 @@ PROJECTS = [
         },
         "features": {
             "en": [
-                "Chat with Qwen3, the Qwen3.6 / 3.8 hybrids, Qwen3.8-Flash-Next (a 125B MoE that runs on a 24 GB card), Gemma-3, Gemma-4 26B A4B, Muse Glimmer 30B and Llama — with vision where the model has it.",
+                "Chat with Qwen3, the Qwen3.6 / 3.8 hybrids, Qwen3.8-Flash-Next (a 125B MoE that runs on a 24 GB card), Mistral 5 Nano (95B-A7B hybrid MoE with vision), Gemma-3, Gemma-4 26B A4B, Muse Glimmer 30B and Llama — with vision where the model has it.",
                 "Inference in the synaptixd service on the native synaptix engine: NVFP4, MXFP8, SQ1…SQ8 and all ggml quantization types, CUDA-graph decode, MTP and DFlash speculative decoding, prefix-KV reuse across turns and partial offload of layers to host RAM.",
                 "An agent with tools: web search and reading, knowledge-base retrieval, generate (image, video, music and speech straight through the synaptixd service), a view_media tool, a wizard that asks you a question mid-turn, subagents and your own skills.",
                 "Images: FLUX.1, FLUX.2 (dev, klein 4B / 9B), Qwen-Image 2.1, Qwen-Image-Edit 2509 / 2511 and SDXL.",
@@ -320,7 +320,7 @@ PROJECTS = [
                 "An interface in 14 languages. Hugging Face downloads, packing models into .syn and LoRA training moved to the synshell Models program (trained adapters are still switched on per chat in its LoRA card), notes — to synshell Notes.",
             ],
             "ru": [
-                "Чат с Qwen3, гибридами Qwen3.6 / 3.8, Qwen3.8-Flash-Next (MoE на 125B, которая работает на карте 24 ГБ), Gemma-3, Gemma-4 26B A4B, Muse Glimmer 30B и Llama — со зрением, если оно есть у модели.",
+                "Чат с Qwen3, гибридами Qwen3.6 / 3.8, Qwen3.8-Flash-Next (MoE на 125B, которая работает на карте 24 ГБ), Mistral 5 Nano (гибридный MoE на 95B-A7B со зрением), Gemma-3, Gemma-4 26B A4B, Muse Glimmer 30B и Llama — со зрением, если оно есть у модели.",
                 "Инференс в службе synaptixd на собственном движке synaptix: NVFP4, MXFP8, SQ1…SQ8 и все типы квантования ggml, декод через CUDA-граф, спекулятивное декодирование MTP и DFlash, переиспользование префикс-KV между ходами и частичная выгрузка слоёв в оперативную память.",
                 "Агент с инструментами: поиск и чтение веба, поиск по базе знаний, generate (картинка, видео, музыка и речь напрямую через службу synaptixd), просмотр файлов своим зрением (view_media), вопрос пользователю посреди хода, субагенты и свои навыки.",
                 "Картинки: FLUX.1, FLUX.2 (dev, klein 4B / 9B), Qwen-Image 2.1, Qwen-Image-Edit 2509 / 2511 и SDXL.",
@@ -359,6 +359,7 @@ PROJECTS = [
         "perf": {
             "rows": [
                 ["Gemma-4 26B A4B", "10 100 tok/s (4k)", "210 tok/s", ""],
+                ["Mistral 5 Nano 95B-A7B", "1 070 tok/s (3.8k)", "76.5 tok/s", "MXFP4 experts in RAM (zero-copy + CUDA graph), Pixtral vision"],
                 ["Qwen3.8-27B hybrid", "1 450 tok/s (3.3k)", "47 tok/s", "MTP + CUDA graph"],
                 ["Qwen3.8-Flash-Next 125B MoE", "1 650 tok/s @ 260k", "36 tok/s (4-bit) · 48 tok/s (3-bit)", "experts in RAM, 262k context on 24 GB"],
             ],
@@ -453,7 +454,7 @@ PROJECTS = [
         "features": {
             "en": [
                 "Hand-written CUDA kernels, JIT-compiled through NVRTC for the card's compute capability; any sm_80+ GPU, native block-scale mma.sync on Blackwell (sm_120+).",
-                "Model ports checked against upstream: Qwen3 (dense and MoE), the Qwen3-Next hybrids, Qwen4Exp 125B MoE, Llama, Gemma-3, Gemma-4, Muse Glimmer; FLUX.1, FLUX.2, Qwen-Image 2.1, Qwen-Image-Edit, SDXL; LTX-2.3 and MiniMax-H3 video.",
+                "Model ports checked against upstream: Qwen3 (dense and MoE), the Qwen3-Next hybrids, Qwen4Exp 125B MoE, Mistral 5 Nano 95B-A7B (GDP + DSA sparse MQA + Pixtral vision), Llama, Gemma-3, Gemma-4, Muse Glimmer; FLUX.1, FLUX.2, Qwen-Image 2.1, Qwen-Image-Edit, SDXL; LTX-2.3 and MiniMax-H3 video.",
                 "Speech and music: Whisper, GigaAM, Sortformer; VoxCPM, OmniVoice, VibeVoice, Audio8-TTS, Supertonic 3, Leokani-tts 7M, F5-TTS Russian, Silero TTS v5; YuE2, SheetSage2, ACE-Step; BGE-M3 embeddings and reranker.",
                 "Silero TTS v5, all 12 packs, ported whole without Python or TorchScript — the network (durations, pitch, an hourglass FastPitch-style acoustic model, a 48 kHz Vocos vocoder, PQMF for 24 / 8 kHz) and the text front-end. Every pack places Russian stress and «ё» automatically (the CIS packs reuse the v5_6 stress model for their Russian voices), resolves homographs with BERT, reads numbers as words and English words in Latin script by their English pronunciation (iPhone → «айф+оун»); question intonation; CIS packs with 20+ languages including Kazakh, Tatar, Bashkir, Ukrainian and Uzbek. Symbol sequences and durations match the original bit for bit, stress and homographs 290 of 290 lines; RTF ≈ 0.01 on a desktop CPU (~23M parameters). Licenses: MIT for v5_cis_base / _nostress, CC BY-NC 4.0 for the rest.",
                 "F5-TTS Russian, all 8 versions of Misha24-10/F5-TTS_RUSSIAN (weights CC BY-NC 4.0): voice cloning from a recording of up to 12 s and its text, Russian and English, stress marked with «+» before the vowel, long text in chunks with smooth joins; matches the PyTorch original (mel 4e-5, vocoder 2e-5), RTF ≈ 0.1–0.17 on an RTX card and also runs on the CPU.",
@@ -466,7 +467,7 @@ PROJECTS = [
             ],
             "ru": [
                 "CUDA-ядра, написанные вручную и компилируемые через NVRTC под compute capability конкретной карты; любая карта от sm_80, родной block-scale mma.sync на Blackwell (sm_120+).",
-                "Порты моделей, сверенные с оригиналами: Qwen3 (плотные и MoE), гибриды Qwen3-Next, Qwen4Exp на 125B MoE, Llama, Gemma-3, Gemma-4, Muse Glimmer; FLUX.1, FLUX.2, Qwen-Image 2.1, Qwen-Image-Edit, SDXL; видео LTX-2.3 и MiniMax-H3.",
+                "Порты моделей, сверенные с оригиналами: Qwen3 (плотные и MoE), гибриды Qwen3-Next, Qwen4Exp на 125B MoE, Mistral 5 Nano 95B-A7B (GDP + разреженное MQA DSA + зрение Pixtral), Llama, Gemma-3, Gemma-4, Muse Glimmer; FLUX.1, FLUX.2, Qwen-Image 2.1, Qwen-Image-Edit, SDXL; видео LTX-2.3 и MiniMax-H3.",
                 "Речь и музыка: Whisper, GigaAM, Sortformer; VoxCPM, OmniVoice, VibeVoice, Audio8-TTS, Supertonic 3, Leokani-tts 7M, F5-TTS Russian, Silero TTS v5; YuE2, SheetSage2, ACE-Step; эмбеддинги BGE-M3 и реранкер.",
                 "Silero TTS v5 — все 12 пакетов, перенесены целиком без Python и TorchScript: сеть (длительности, высота тона, FastPitch-подобная акустическая модель с «песочными часами», вокодер Vocos 48 кГц, PQMF для 24 / 8 кГц) и текстовый фронтенд. Во всех пакетах ударения и «ё» для русского ставятся автоматически (пакеты СНГ используют для русских голосов расстановщик из v5_6), омографы решает BERT, числа читаются словами, а английские слова латиницей — по английскому произношению (iPhone → «айф+оун»); интонация вопросов; пакеты СНГ на 20+ языков, в том числе казахский, татарский, башкирский, украинский и узбекский. Последовательности символов и длительности совпадают с оригиналом бит в бит, ударения и омографы — 290 из 290 строк; RTF ≈ 0,01 на процессоре ПК (~23 млн параметров). Лицензии: v5_cis_base / _nostress — MIT, остальные — CC BY-NC 4.0.",
                 "F5-TTS Russian — все 8 версий Misha24-10/F5-TTS_RUSSIAN (веса под CC BY-NC 4.0): клонирование голоса по записи до 12 с и её тексту, русский и английский, ударение знаком «+» перед гласной, длинный текст кусками с плавными стыками; совпадает с оригиналом на PyTorch (мел 4e-5, вокодер 2e-5), RTF ≈ 0,1–0,17 на RTX, работает и на процессоре.",
@@ -504,6 +505,7 @@ PROJECTS = [
         "perf": {
             "rows": [
                 ["Gemma-4 26B A4B", "10 100 tok/s @ 4k", "210 tok/s", "CUDA-graph decode captures the MoE"],
+                ["Mistral 5 Nano 95B-A7B", "1 070 tok/s @ 3.8k", "76.5 tok/s", "zero-copy MXFP4 experts (LFU-CLOCK + overlapped PCIe), CUDA-graph decode, MXFP8 lm_head"],
                 ["Qwen3.8-27B hybrid", "1 450 tok/s @ 3.3k", "47 tok/s", "MTP speculative decode"],
                 ["Qwen3.8-Flash-Next 125B MoE", "1 650 tok/s @ 260k", "36 tok/s (4-bit) · 48 tok/s (3-bit)", "experts in RAM, 262k context on 24 GB"],
             ],
