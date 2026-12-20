@@ -359,7 +359,7 @@ PROJECTS = [
         "perf": {
             "rows": [
                 ["Gemma-4 26B A4B", "10 100 tok/s (4k)", "210 tok/s", ""],
-                ["Muse Glimmer 1.5 30B", "2 380 tok/s @ 32k", "88–89 tok/s (T=1) · 110–166 tok/s (T=0)", "factory NVFP4, lossless DFlash-2, 1M NVFP4 KV (3.8 GB), BF16 vision"],
+                ["Muse Glimmer 1.5 30B", "2 380 tok/s @ 32k · 1 019 tok/s @ 318k", "88–89 tok/s (T=1) · 82.8 tok/s @ 318k · 110–166 tok/s (T=0)", "factory NVFP4, lossless DFlash-2, 1M NVFP4 KV (3.8 GB), BF16 vision"],
                 ["Mistral 5 Nano 95B-A7B", "1 070 tok/s (3.8k)", "76.5 tok/s", "MXFP4 experts in RAM (zero-copy + CUDA graph), Pixtral vision"],
                 ["Qwen3.8-27B hybrid", "1 450 tok/s (3.3k)", "47 tok/s", "MTP + CUDA graph"],
                 ["Qwen3.8-Flash-Next 125B MoE", "1 650 tok/s @ 260k", "36 tok/s (4-bit) · 48 tok/s (3-bit)", "experts in RAM, 262k context on 24 GB"],
@@ -438,7 +438,7 @@ PROJECTS = [
         },
         "stats": [
             {"value": "~245k", "label": {"en": "lines of Rust", "ru": "строк на Rust"}},
-            {"value": "99", "label": {"en": ".cu kernel files, JIT-compiled", "ru": "файлов CUDA-ядер, компиляция на лету"}},
+            {"value": "100", "label": {"en": ".cu kernel files, JIT-compiled", "ru": "файлов CUDA-ядер, компиляция на лету"}},
             {"value": "2 000+", "label": {"en": "tests", "ru": "тестов"}},
             {"value": "27", "label": {"en": "ggml block types executed as they are", "ru": "типов блоков ggml работают как есть"}},
         ],
@@ -506,7 +506,7 @@ PROJECTS = [
         "perf": {
             "rows": [
                 ["Gemma-4 26B A4B", "10 100 tok/s @ 4k", "210 tok/s", "CUDA-graph decode captures the MoE"],
-                ["Muse Glimmer 1.5 30B", "2 380 tok/s @ 32k", "88–89 tok/s (T=1) · 110–166 tok/s (T=0)", "W4A16 attn/head + W4A4 MLP, lossless DFlash-2, 1M NVFP4 KV (3.8 GB), CUDA graph"],
+                ["Muse Glimmer 1.5 30B", "2 380 tok/s @ 32k · 1 019 tok/s @ 318k", "88–89 tok/s (T=1) · 82.8 tok/s @ 318k · 110–166 tok/s (T=0)", "W4A16 attn/head + W4A4 MLP, GQA split-KV NVFP4, lossless DFlash-2, 1M KV (3.8 GB), CUDA graph"],
                 ["Mistral 5 Nano 95B-A7B", "1 070 tok/s @ 3.8k", "76.5 tok/s", "zero-copy MXFP4 experts (LFU-CLOCK + overlapped PCIe), CUDA-graph decode, MXFP8 lm_head"],
                 ["Qwen3.8-27B hybrid", "1 450 tok/s @ 3.3k", "47 tok/s", "MTP speculative decode"],
                 ["Qwen3.8-Flash-Next 125B MoE", "1 650 tok/s @ 260k", "36 tok/s (4-bit) · 48 tok/s (3-bit)", "experts in RAM, 262k context on 24 GB"],
