@@ -438,7 +438,7 @@ PROJECTS = [
         },
         "stats": [
             {"value": "~245k", "label": {"en": "lines of Rust", "ru": "строк на Rust"}},
-            {"value": "100", "label": {"en": ".cu kernel files, JIT-compiled", "ru": "файлов CUDA-ядер, компиляция на лету"}},
+            {"value": "103", "label": {"en": ".cu kernel files, JIT-compiled", "ru": "файлов CUDA-ядер, компиляция на лету"}},
             {"value": "2 000+", "label": {"en": "tests", "ru": "тестов"}},
             {"value": "27", "label": {"en": "ggml block types executed as they are", "ru": "типов блоков ggml работают как есть"}},
         ],
@@ -512,8 +512,8 @@ PROJECTS = [
                 ["Qwen3.8-Flash-Next 125B MoE", "1 650 tok/s @ 260k", "36 tok/s (4-bit) · 48 tok/s (3-bit)", "experts in RAM, 262k context on 24 GB"],
             ],
             "note": {
-                "en": "Gemma-4 decode went 35 → 210 tok/s and prefill 957 → 10 100 tok/s over a week of kernel work. Diffusion at 1024²: SDXL 30 steps in 6.5 s (8.8 GB peak), Qwen-Image-Edit-2511 40 steps in 155 s with NVFP4 (13.2 GB peak).",
-                "ru": "Декод Gemma-4 вырос с 35 до 210 ток/с, а префилл — с 957 до 10 100 ток/с за неделю работы над ядрами. Диффузия 1024²: SDXL за 30 шагов — 6,5 с (пик 8,8 ГБ), Qwen-Image-Edit-2511 за 40 шагов — 155 с в NVFP4 (пик 13,2 ГБ).",
+                "en": "Gemma-4 decode went 35 → 210 tok/s and prefill 957 → 10 100 tok/s over a week of kernel work. Diffusion: Ideogram 4.6 dev (MXFP8, 12 steps) in 8.6 s at 1344×768 / 9.0 s at 1024² (4.7–4.9 s denoise, 11.4 GB peak), SDXL 30 steps in 6.5 s (8.8 GB peak), Qwen-Image-Edit-2511 40 steps in 155 s with NVFP4 (13.2 GB peak).",
+                "ru": "Декод Gemma-4 вырос с 35 до 210 ток/с, а префилл — с 957 до 10 100 ток/с за неделю работы над ядрами. Диффузия: Ideogram 4.6 dev (MXFP8, 12 шагов) за 8,6 с на 1344×768 / 9,0 с на 1024² (4,7–4,9 с денойз, пик 11,4 ГБ), SDXL за 30 шагов — 6,5 с (пик 8,8 ГБ), Qwen-Image-Edit-2511 за 40 шагов — 155 с в NVFP4 (пик 13,2 ГБ).",
             },
         },
         "built": {
