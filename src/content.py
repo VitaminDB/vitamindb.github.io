@@ -1252,29 +1252,6 @@ SERVICES = {
             },
             "tiers": [
                 {
-                    "name": {"en": "Technical Consultation", "ru": "Техническая консультация"},
-                    "price": "$100",
-                    "period": {"en": "/ hour", "ru": "/ час"},
-                    "summary": {
-                        "en": "Architecture review, profiling, or debugging session.",
-                        "ru": "Разбор архитектуры, профилирование или поиск сложного бага.",
-                    },
-                    "items": {
-                        "en": [
-                            "Rust, GPU/CUDA performance & quantization review",
-                            "Linux desktop / Wayland / USB HID / embedded advice",
-                            "Written summary of findings and next steps",
-                        ],
-                        "ru": [
-                            "Аудит производительности Rust, GPU/CUDA и квантизации",
-                            "Консультации по Linux / Wayland / USB HID / embedded",
-                            "Письменное резюме с выводами и планом действий",
-                        ],
-                    },
-                    "cta": {"en": "Book consultation", "ru": "Заказать консультацию"},
-                    "subject": "Technical Consultation ($100/hr)",
-                },
-                {
                     "name": {"en": "Contract Development", "ru": "Разработка по контракту"},
                     "price": "$80",
                     "period": {"en": "/ hour", "ru": "/ час"},
@@ -1349,13 +1326,13 @@ SERVICES = {
         },
         "steps": {
             "en": [
-                "Send a short description of what you need (license tier, consulting topic or scope) by email.",
+                "Send a short description of what you need (license tier or project scope) by email.",
                 "Within 2 business days you receive a written scope confirmation and an invoice payable by card (Stripe), ACH/Wire transfer, or PayPal.",
                 "All products and services are delivered digitally (license agreement PDF, source/release access, GitHub PRs or written reports) within 1–3 business days for licenses or on the agreed schedule for engineering.",
                 "Full terms, privacy details and our 14-day refund policy are published on the Legal page.",
             ],
             "ru": [
-                "Напишите на почту, что именно нужно: тариф лицензии, тему консультации или описание задачи.",
+                "Напишите на почту, что именно нужно: тариф лицензии или описание задачи.",
                 "В течение 2 рабочих дней вы получите письменное подтверждение объёма и счёт (инвойс) для оплаты картой (Stripe), банковским переводом (ACH/Wire) или через PayPal.",
                 "Все лицензии и результаты работ поставляются в цифровом виде (PDF-договор, доступ к релизам/репозиторию, PR или отчёты) за 1–3 рабочих дня для лицензий или по согласованному графику разработки.",
                 "Полные условия, политика конфиденциальности и 14-дневная политика возврата опубликованы на странице правовой информации.",
@@ -1392,15 +1369,15 @@ LEGAL = {
             "title": {"en": "Terms of Service", "ru": "Условия оказания услуг (Terms of Service)"},
             "paragraphs": {
                 "en": [
-                    "These terms govern the purchase of commercial software licenses, technical consulting, freelance systems engineering, and voluntary sponsorships offered on alexeyev.dev by Alexeyev Software, LLC (Delaware, USA), founded and operated by Vitaliy Alexeyev.",
+                    "These terms govern the purchase of commercial software licenses, freelance systems engineering, and voluntary sponsorships offered on alexeyev.dev by Alexeyev Software, LLC (Delaware, USA), founded and operated by Vitaliy Alexeyev.",
                     "Commercial licenses grant the non-exclusive right to use, modify and distribute the covered software (synaptix, syngui, synshell, synthos) in proprietary products according to the seat count and term stated on the invoice, without GPL-3.0 copyleft obligations.",
-                    "Engineering and consulting services are performed on the scope, rate and schedule agreed in writing before work begins. Deliverables are provided digitally via email, Git repositories or release archives.",
+                    "Engineering services are performed on the scope, rate and schedule agreed in writing before work begins. Deliverables are provided digitally via email, Git repositories or release archives.",
                     "Software and engineering deliverables are provided on an \"as is\" basis unless a separate written SLA specifies otherwise. Total liability for any claim is limited to the fees actually paid for the specific license or milestone in the preceding 12 months.",
                 ],
                 "ru": [
-                    "Настоящие условия регулируют приобретение коммерческих лицензий на ПО, технических консультаций, услуг системной разработки и добровольной поддержки на сайте alexeyev.dev у компании Alexeyev Software, LLC (Delaware, США), основанной и управляемой Виталием Алексеевым.",
+                    "Настоящие условия регулируют приобретение коммерческих лицензий на ПО, услуг системной разработки и добровольной поддержки на сайте alexeyev.dev у компании Alexeyev Software, LLC (Delaware, США), основанной и управляемой Виталием Алексеевым.",
                     "Коммерческая лицензия предоставляет неисключительное право использовать, модифицировать и распространять указанное ПО (synaptix, syngui, synshell, synthos) в закрытых продуктах в рамках числа рабочих мест и срока из инвойса — без обязательств GPL-3.0.",
-                    "Услуги разработки и консультации оказываются по объёму, ставке и срокам, согласованным письменно до начала работ. Результаты передаются в цифровом виде по почте, через Git-репозитории или архивы релизов.",
+                    "Услуги разработки оказываются по объёму, ставке и срокам, согласованным письменно до начала работ. Результаты передаются в цифровом виде по почте, через Git-репозитории или архивы релизов.",
                     "ПО и результаты работ предоставляются «как есть», если отдельным письменным SLA не предусмотрено иное. Совокупная ответственность по любым требованиям ограничена суммой, фактически уплаченной за конкретную лицензию или этап за последние 12 месяцев.",
                 ],
             },
@@ -1429,13 +1406,13 @@ LEGAL = {
             "paragraphs": {
                 "en": [
                     "Commercial software licenses: eligible for a full 100% refund within 14 calendar days of purchase if the licensed software has not been deployed into a commercial production release. To request a refund, email us with your invoice number.",
-                    "Freelance & consulting services: hourly work is billed for time actually spent and is non-refundable once delivered. Any prepaid unused hours or unstarted fixed-price milestones can be cancelled in writing at any time for a full refund of the unused balance.",
+                    "Freelance engineering services: hourly work is billed for time actually spent and is non-refundable once delivered. Any prepaid unused hours or unstarted fixed-price milestones can be cancelled in writing at any time for a full refund of the unused balance.",
                     "Voluntary open-source donations / sponsorships: donations are non-refundable, except in cases of accidental duplicate charges or unauthorized transactions reported within 14 calendar days.",
                     "Approved refunds are issued back to the original payment method within 5–10 business days depending on your bank or card issuer. For any billing or refund question, contact us at the email below — we respond within 2 business days.",
                 ],
                 "ru": [
                     "Коммерческие лицензии на ПО: полный 100% возврат в течение 14 календарных дней с даты оплаты, если ПО по лицензии ещё не было внедрено в коммерческий продакшн-релиз. Для возврата напишите на почту и укажите номер инвойса.",
-                    "Услуги разработки и консультации: уже отработанные и переданные часы возврату не подлежат. Любые предоплаченные неиспользованные часы или не начатые этапы можно отменить письменно в любой момент с полным возвратом остатка.",
+                    "Услуги разработки: уже отработанные и переданные часы возврату не подлежат. Любые предоплаченные неиспользованные часы или не начатые этапы можно отменить письменно в любой момент с полным возвратом остатка.",
                     "Добровольные донаты и спонсорство: не подлежат возврату, за исключением случаев ошибочного двойного списания или несанкционированного платежа (обратиться в течение 14 календарных дней).",
                     "Одобренный возврат перечисляется тем же способом оплаты в срок 5–10 рабочих дней в зависимости от банка. По любым вопросам оплаты и возврата пишите на почту ниже — отвечаем в течение 2 рабочих дней.",
                 ],
